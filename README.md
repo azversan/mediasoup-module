@@ -3,7 +3,7 @@
 > An open-source NestJS module for [mediasoup](https://mediasoup.org/) — a powerful WebRTC SFU (Selective Forwarding Unit) server framework.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NestJS](https://img.shields.io/badge/NestJS-%5E10%20%7C%7C%20%5E11-red)](https://nestjs.com)
+[![NestJS](https://img.shields.io/badge/NestJS-%5E10%20%7C%7C%20%5E11%20%7C%7C%20%5E12-red)](https://nestjs.com)
 [![mediasoup](https://img.shields.io/badge/mediasoup-%5E3.0.0-blue)](https://mediasoup.org)
 
 ---
@@ -62,14 +62,14 @@
 
 ## Requirements
 
-| Dependency              | Version                |
-| ----------------------- | ---------------------- |
-| Node.js                 | >= 22                  |
-| `@nestjs/common`        | `^10.0.0` or `^11.0.0` |
-| `@nestjs/core`          | `^10.0.0` or `^11.0.0` |
-| `@nestjs/event-emitter` | `^3.1.0`               |
-| `mediasoup`             | `^3.0.0`               |
-| `reflect-metadata`      | `^0.1.14` or `^0.2.0`  |
+| Dependency              | Version                            |
+| ----------------------- | ---------------------------------- |
+| Node.js                 | >= 22                              |
+| `@nestjs/common`        | `^10.0.0`, `^11.0.0`, or `^12.0.0` |
+| `@nestjs/core`          | `^10.0.0`, `^11.0.0`, or `^12.0.0` |
+| `@nestjs/event-emitter` | `^3.1.0` or `^4.0.0`               |
+| `mediasoup`             | `^3.0.0`                           |
+| `reflect-metadata`      | `^0.1.14` or `^0.2.0`              |
 
 ## Installation
 

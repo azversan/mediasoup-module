@@ -114,7 +114,7 @@ export class MediasoupService {
       });
 
       if (webRtcServer.enable) {
-        const portOffset = this.store.workers.size - 1;
+        const portOffset = Math.max(0, this.store.workers.size - 1);
         const listenInfos = webRtcServer.options.listenInfos.map((info) => ({
           ...info,
           port: info.port ? info.port + portOffset : undefined,
@@ -177,6 +177,10 @@ export class MediasoupService {
   getRoundRobinWorker(exceptPid?: number | number[]): Worker {
     const workers = [...this.store.workers.values()];
 
+    if (workers.length === 0) {
+      throw new MediasoupException('No workers available');
+    }
+
     if (exceptPid) {
       const availableWorkers = workers.filter((worker) => {
         return Array.isArray(exceptPid) ? !exceptPid.includes(worker.pid) : worker.pid !== exceptPid;
@@ -192,11 +196,6 @@ export class MediasoupService {
 
     this.currentWorker = this.currentWorker % workers.length;
     const worker = workers[this.currentWorker];
-
-    if (!worker) {
-      throw new MediasoupException('No workers available');
-    }
-
     this.currentWorker = (this.currentWorker + 1) % workers.length;
 
     return worker;

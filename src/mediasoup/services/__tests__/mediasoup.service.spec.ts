@@ -158,6 +158,44 @@ describe('MediasoupService', () => {
         }),
       );
     });
+
+    it('should clamp portOffset to 0 when the worker store is empty', async () => {
+      mockOptions.webRtcServer = {
+        enable: true,
+        options: { listenInfos: [{ ip: '0.0.0.0', port: 40000 }] } as any,
+      };
+      const mockWorker = createMockWorker(6000);
+      mockedCreateWorker.mockResolvedValue(mockWorker);
+
+      await service.createWorker();
+
+      expect(mockWorker.createWebRtcServer).toHaveBeenCalledWith(
+        expect.objectContaining({
+          listenInfos: [expect.objectContaining({ port: 40000 })],
+          appData: expect.objectContaining({ workerPid: 6000 }),
+        }),
+      );
+    });
+
+    it('should apply workers.size - 1 port offset when multiple workers exist', async () => {
+      mockStore.workers.set(1, createMockWorker(1));
+      mockStore.workers.set(2, createMockWorker(2));
+      mockOptions.webRtcServer = {
+        enable: true,
+        options: { listenInfos: [{ ip: '0.0.0.0', port: 40000 }] } as any,
+      };
+      const mockWorker = createMockWorker(6000);
+      mockedCreateWorker.mockResolvedValue(mockWorker);
+
+      await service.createWorker();
+
+      expect(mockWorker.createWebRtcServer).toHaveBeenCalledWith(
+        expect.objectContaining({
+          listenInfos: [expect.objectContaining({ port: 40001 })],
+          appData: expect.objectContaining({ workerPid: 6000 }),
+        }),
+      );
+    });
   });
 
   describe('getWorkers', () => {
@@ -238,6 +276,11 @@ describe('MediasoupService', () => {
 
       expect(() => service.getRoundRobinWorker(1)).toThrow(MediasoupException);
       expect(() => service.getRoundRobinWorker(1)).toThrow('Worker limit exceed');
+    });
+
+    it('should throw No workers available even when exceptPid is provided on an empty store', () => {
+      expect(() => service.getRoundRobinWorker(1)).toThrow(MediasoupException);
+      expect(() => service.getRoundRobinWorker(1)).toThrow('No workers available');
     });
   });
 
@@ -475,7 +518,7 @@ describe('MediasoupService', () => {
       mockStore.routers.set('router-1', router);
       (router.canConsume as jest.Mock).mockReturnValue(false);
 
-      await expect(service.createConsumer('t1', 'p1', {} as any)).rejects.toThrow(MediasoupException);
+      await expect(service.createConsumer('t1', 'p1', {})).rejects.toThrow(MediasoupException);
     });
   });
 

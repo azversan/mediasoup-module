@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-21
+
+### Added
+
+- Added NestJS 12 support in `peerDependencies` (`@nestjs/common`, `@nestjs/core`, `@nestjs/event-emitter`) and `devDependencies`, along with `@swc/jest` configuration for Jest tests.
+- Added unit tests in `mediasoup.service.spec.ts` covering `WebRtcServer` `portOffset` clamping and empty-store `exceptPid` handling in `getRoundRobinWorker`.
+
+### Changed
+
+- Migrated Jest transformation from `ts-jest` to `@swc/jest` with `transformIgnorePatterns` configured for `pnpm` and ESM packages.
+- Allowed `@parcel/watcher` build scripts in `pnpm-workspace.yaml` (`allowBuilds`).
+- Updated Dependabot dependency groups and lockfile entries across the repository (`mediasoup` up to `3.34.1`, `typescript-eslint` up to `8.76.0`, `eslint`, `prettier`, `globals`, `@types/node`, `tsup`, `@swc/core`, and `jest`).
+
+### Fixed
+
+- Clamped `WebRtcServer` `portOffset` to `0` (`Math.max(0, this.store.workers.size - 1)`) when creating a worker on an empty store.
+- Checked for an empty worker pool before filtering `exceptPid` in `MediasoupService.getRoundRobinWorker`, returning `No workers available` consistently.
+- Removed an unnecessary `as any` type assertion in `mediasoup.service.spec.ts` to satisfy `@typescript-eslint/no-unnecessary-type-assertion`.
+
 ## [1.3.0]
 
 ### Added

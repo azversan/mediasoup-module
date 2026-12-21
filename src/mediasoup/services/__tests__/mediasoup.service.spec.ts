@@ -518,7 +518,7 @@ describe('MediasoupService', () => {
       mockStore.routers.set('router-1', router);
       (router.canConsume as jest.Mock).mockReturnValue(false);
 
-      await expect(service.createConsumer('t1', 'p1', {} as any)).rejects.toThrow(MediasoupException);
+      await expect(service.createConsumer('t1', 'p1', {})).rejects.toThrow(MediasoupException);
     });
   });
 
